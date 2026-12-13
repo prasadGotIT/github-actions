@@ -1,0 +1,46 @@
+name: Inputs Demo
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: 'Your name'
+        required: true
+        default: 'World'
+      env:
+        description: 'Environment'
+        required: true
+        type: environment
+
+      deploy:
+        description: 'Do you want to deploy?'
+        required: true
+        type: boolean
+        default: false
+      log-level:
+        description: 'Log level'
+        required: true
+        type: choice
+        default: 'info'
+        options:
+          - debug
+          - info
+          - warning
+          - error
+
+      retry-count:
+        description: 'Number of retries'
+        required: false
+        default: 3
+
+jobs:
+  inputs-demo-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print Inputs
+        run: |
+          echo "Hello, ${{ github.event.inputs.name }}!"
+          echo "Environment: ${{ github.event.inputs.env }}"
+          echo "Deploy: ${{ github.event.inputs.deploy }}"
+          echo "Log Level: ${{ github.event.inputs.log-level }}"
+          echo "Retry Count: ${{ github.event.inputs.retry-count }}"
+      
